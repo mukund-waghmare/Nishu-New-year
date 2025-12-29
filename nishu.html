@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I See You 🌙</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at bottom, #1c0f3c, #210b35, #2a073b);
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: #fff;
+}
+
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url('https://i.imgur.com/7b1nKzP.png');
+  background-size: cover;
+  animation: twinkle 30s linear infinite;
+  z-index: -2;
+}
+
+@keyframes twinkle {
+  from {background-position:0 0;}
+  to {background-position:-1000px 1000px;}
+}
+
+.moon {
+  position: absolute;
+  top: 40px;
+  right: 50px;
+  font-size: 80px;
+  animation: moonFloat 4s ease-in-out infinite;
+  text-shadow: 0 0 25px #fff, 0 0 50px #ff9ecb, 0 0 80px #ff6fcf;
+}
+
+@keyframes moonFloat {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-15px);}
+}
+
+/* Floating Nishu background with kiss animation */
+.bg-name {
+  position: fixed;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 90px;
+  font-weight: bold;
+  color: rgba(255, 105, 180, 0.2);
+  z-index: -1;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: dropName 2s forwards, floatName 6s ease-in-out 2s infinite alternate;
+}
+
+@keyframes dropName {
+  0% { top: -100px; opacity: 0; }
+  50% { top: 100px; opacity: 1; }
+  100% { top: 150px; opacity: 1; }
+}
+
+@keyframes floatName {
+  0% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-20px); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+
+.card {
+  max-width: 750px;
+  margin: 100px auto;
+  background: linear-gradient(145deg, rgba(255,182,193,0.35), rgba(255,105,180,0.25));
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 50px;
+  box-shadow: 0 0 60px rgba(255,182,193,0.6), 0 0 40px rgba(255,105,180,0.3);
+  border: 1px solid rgba(255,182,193,0.3);
+  animation: fadeUp 2s ease forwards;
+}
+
+h1 {
+  color: #ffb6c1;
+  font-size: 36px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 8px #ffb6c1;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.9;
+  opacity: 0;
+  animation: fadeText 1s ease forwards;
+}
+
+p:nth-of-type(1){animation-delay:0.5s;}
+p:nth-of-type(2){animation-delay:1s;}
+p:nth-of-type(3){animation-delay:1.5s;}
+p:nth-of-type(4){animation-delay:2s;}
+p:nth-of-type(5){animation-delay:2.5s;}
+p:nth-of-type(6){animation-delay:3s;}
+p:nth-of-type(7){animation-delay:3.5s;}
+p:nth-of-type(8){animation-delay:4s;}
+p:nth-of-type(9){animation-delay:4.5s;}
+p:nth-of-type(10){animation-delay:5s;}
+p:nth-of-type(11){animation-delay:5.5s;}
+p:nth-of-type(12){animation-delay:6s;}
+
+@keyframes fadeUp {
+  from {opacity:0; transform: translateY(40px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+@keyframes fadeText {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+.heart, .nishu-sparkle {
+  position: absolute;
+  animation: floatHearts 6s linear infinite;
+}
+
+.heart { color: #ff9ecb; }
+.nishu-sparkle { color: #ff69b4; font-size: 14px; font-weight: bold; }
+
+@keyframes floatHearts {
+  0% {bottom:-20px; opacity:1;}
+  100% {bottom:110%; opacity:0; transform: translateX(40px);}
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .moon { top: 20px; right: 20px; font-size: 60px; }
+  .card { margin: 80px 20px; padding: 35px; }
+  h1 { font-size: 28px; }
+  p { font-size: 16px; }
+  .bg-name { font-size: 70px; }
+}
+
+@media (max-width: 480px) {
+  .moon { top: 15px; right: 15px; font-size: 50px; }
+  .card { margin: 60px 15px; padding: 25px; }
+  h1 { font-size: 24px; }
+  p { font-size: 15px; line-height: 1.6; }
+  .bg-name { font-size: 50px; }
+}
+.side-left, .side-right {
+  position: fixed;
+  top: 0;
+  width: 15%; /* left and right edges */
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.side-left { left: 0; }
+.side-right { right: 0; }
+
+.side-star, .side-heart {
+  position: absolute;
+  opacity: 0.3;
+  animation: floatSide 8s linear infinite;
+}
+
+.side-star { color: #ffd1dc; font-size: 8px; }
+.side-heart { color: #ff9ecb; font-size: 12px; }
+
+@keyframes floatSide {
+  0% {transform: translateY(110vh) translateX(0);}
+  100% {transform: translateY(-10vh) translateX(20px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="moon">🌙</div>
+<div class="bg-name" id="bgName"> Nishu💗</div>
+
+<div class="card">
+<h1>How I See You</h1>
+
+<p>I don’t see you as just a person… I see you as my only moon — the one that lights up my darkest nights and calms my chaos.</p>
+
+<p>You are so beautiful, so kind, so emotional, and perfectly yourself — every part of you is unforgettable. 💗</p>
+
+<p>Your eyes… they are oceans where I lose myself. Specs, lenses, it doesn’t matter — I could swim in them forever, even knowing I might drown. 🤓➡️😵</p>
+
+<p>Your lips, soft and delicate, whisper words I’ll never forget. That nude shade feels like poetry — and I’ll always remember the warmth in your smile. 💄✨</p>
+
+<p>That dimple… it’s tiny, but it breaks every wall I build. One smile, one curve, and the world softens. 😄</p>
+
+<p>I am endlessly proud of you — of how you’ve carried your past, faced your struggles, and yet remained gentle and caring. For a few days I thought, “She’s mine”… and even now, a part of me still believes it. 😢</p>
+
+<p>No matter where life takes us, I hope you keep me softly in your memories, just like I carry you in my heart. Please, never stop being you — so pure, so rare, so beautiful.</p>
+
+<p>Sometimes I imagine a future where we are together — and then reality reminds me that we may never be. It hurts. But loving you quietly, from afar, is the only choice I have, and I will cherish it forever.</p>
+
+<p>Our dreams may be on different paths, but I will always wish for your happiness. I will remember your laughter, your tears, your dimple, your eyes — every little thing — until my last breath. 💞</p>
+
+<p style="margin-top:40px; font-size:18px; line-height:1.8;">
+  With all my love, my little daydreams about you,<br>
+  and the warmth you’ve unknowingly given me every day...
+</p>
+
+<p style="margin-top:20px; font-size:18px; font-style:italic; color:#ff9ecb;">
+  Yours forever (the non-favourite human),<br>
+  <strong>M</strong> 💖
+</p>
+</div>
+    <div class="side-left"></div>
+<div class="side-right"></div>
+
+<script>
+// Remove kiss after drop
+// Nicknames array
+const nicknames = [
+  "Nishu ❤️",
+  "My Moon 🌙",
+  "My Star ✨",
+  "My Heart 💖",
+  "My Breath 🌸"   // your new intimate nickname
+];
+
+
+setTimeout(() => {
+  const bgName = document.getElementById('bgName');
+  bgName.innerHTML = "Nishu"; // remove initial kiss
+
+  // After letter ends, float sparkles with nicknames
+  setInterval(() => {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'nishu-sparkle';
+    
+    // Pick a random nickname
+    sparkle.innerHTML = nicknames[Math.floor(Math.random() * nicknames.length)];
+    
+    sparkle.style.left = Math.random()*100 + '%';
+    sparkle.style.fontSize = (Math.random()*18+12) + 'px';
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 8000);
+  }, 400);
+}, 2000);
+
+// Floating hearts animation
+setInterval(()=>{
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random()*100 + "%";
+  heart.style.fontSize = (Math.random()*20+10) + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},400);
+
+function createSideDecor(container) {
+  setInterval(() => {
+    const el = document.createElement('div');
+    if(Math.random() < 0.6) {
+      el.className = 'side-star';
+      el.innerHTML = '✦';
+      el.style.fontSize = (Math.random()*6 + 6) + 'px';
+    } else {
+      el.className = 'side-heart';
+      el.innerHTML = '💖';
+      el.style.fontSize = (Math.random()*12 + 8) + 'px';
+    }
+    el.style.left = Math.random()*100 + '%';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 8000);
+  }, 400);
+}
+
+createSideDecor(document.querySelector('.side-left'));
+createSideDecor(document.querySelector('.side-right'));
+</script>
+
+</body>
+</html>
